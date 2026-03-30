@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark cinematic theme — always dark */
+    --background: 0.09 0 0;
+    --foreground: 0.93 0.01 80;
+
+    --card: 0.13 0 0;
+    --card-foreground: 0.93 0.01 80;
+
+    --popover: 0.13 0 0;
+    --popover-foreground: 0.93 0.01 80;
+
+    /* Gold primary */
+    --primary: 0.72 0.09 72;
+    --primary-foreground: 0.09 0 0;
+
+    --secondary: 0.18 0 0;
+    --secondary-foreground: 0.93 0.01 80;
+
+    --muted: 0.18 0 0;
+    --muted-foreground: 0.55 0.01 80;
+
+    /* Gold accent */
+    --accent: 0.72 0.09 72;
+    --accent-foreground: 0.09 0 0;
+
+    --destructive: 0.55 0.22 27;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.22 0.01 80;
+    --input: 0.18 0.01 80;
+    --ring: 0.72 0.09 72;
+
+    --radius: 0.375rem;
+
+    --chart-1: 0.72 0.09 72;
+    --chart-2: 0.55 0.12 145;
+    --chart-3: 0.65 0.1 200;
+    --chart-4: 0.6 0.14 300;
+    --chart-5: 0.68 0.13 27;
+
+    --sidebar: 0.11 0 0;
+    --sidebar-foreground: 0.93 0.01 80;
+    --sidebar-primary: 0.72 0.09 72;
+    --sidebar-primary-foreground: 0.09 0 0;
+    --sidebar-accent: 0.18 0 0;
+    --sidebar-accent-foreground: 0.93 0.01 80;
+    --sidebar-border: 0.22 0.01 80;
+    --sidebar-ring: 0.72 0.09 72;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "DM Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Fade-in animation */
+.fade-in-section {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.fade-in-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered children */
+.stagger-children > * {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.stagger-children.visible > *:nth-child(1) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.05s;
+}
+.stagger-children.visible > *:nth-child(2) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.15s;
+}
+.stagger-children.visible > *:nth-child(3) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.25s;
+}
+.stagger-children.visible > *:nth-child(4) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.35s;
+}
+
+/* Gold shimmer on hover */
+.gold-hover {
+  transition: color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.gold-hover:hover {
+  color: oklch(0.8 0.1 72);
+  border-color: oklch(0.8 0.1 72);
+  box-shadow: 0 0 24px oklch(0.72 0.09 72 / 0.3);
+}
+
+/* Gallery zoom */
+.gallery-item {
+  overflow: hidden;
+}
+
+.gallery-item img {
+  transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.07);
+}
